@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F7F5F0;
+    color: #1A1A18;
+    line-height: 1.7;
+  }
+
+  /* Hero */
+  .hero {
+    background: #1A1A18;
+    color: #F7F5F0;
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(247,245,240,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(247,245,240,0.05);
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #C8B89A;
+    border: 0.5px solid rgba(200,184,154,0.4);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    color: #F7F5F0;
+  }
+  .hero h1 span {
+    color: #C8B89A;
+    font-style: italic;
+  }
+  .hero-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(247,245,240,0.6);
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    font-size: 12px;
+    font-weight: 400;
+    padding: 5px 14px;
+    border-radius: 20px;
+    background: rgba(247,245,240,0.08);
+    color: rgba(247,245,240,0.75);
+    border: 0.5px solid rgba(247,245,240,0.12);
+  }
+
+  /* Nav */
+  .nav {
+    background: #F7F5F0;
+    border-bottom: 0.5px solid #D8D4CC;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-btn {
+    padding: 14px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #888880;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-btn.active, .nav-btn:hover {
+    color: #1A1A18;
+    border-bottom-color: #1A1A18;
+  }
+
+  /* Content */
+  .content { padding: 0 48px 64px; max-width: 860px; }
+  .section { display: none; padding-top: 48px; }
+  .section.active { display: block; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #A09888;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #1A1A18;
+    margin-bottom: 32px;
+    line-height: 1.3;
+  }
+
+  /* Cards */
+  .card {
+    background: #FFFFFF;
+    border: 0.5px solid #D8D4CC;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: #1A1A18;
+  }
+  .card-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge-warm { background: #FAF0E4; color: #8A5E2A; }
+  .badge-cool { background: #E6F1FB; color: #185FA5; }
+  .badge-sage { background: #EAF3DE; color: #3B6D11; }
+  .badge-rose { background: #FBEAF0; color: #993556; }
+  .card p {
+    font-size: 14px;
+    color: #5A5A55;
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  /* Skill bars */
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .skill-label {
+    font-size: 13px;
+    color: #3A3A38;
+    min-width: 160px;
+    font-weight: 400;
+  }
+  .skill-bar-track {
+    flex: 1;
+    height: 4px;
+    background: #E8E4DC;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: #1A1A18;
+    transition: width 1s ease;
+  }
+  .skill-pct {
+    font-size: 12px;
+    color: #A09888;
+    min-width: 32px;
+    text-align: right;
+  }
+
+  /* Audio samples */
+  .audio-card {
+    background: #FFFFFF;
+    border: 0.5px solid #D8D4CC;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .audio-play {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #1A1A18;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .audio-play:hover { background: #3A3A38; }
+  .audio-play svg { width: 14px; height: 14px; fill: #F7F5F0; margin-left: 2px; }
+  .audio-info { flex: 1; }
+  .audio-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1A1A18;
+    margin-bottom: 3px;
+  }
+  .audio-meta {
+    font-size: 12px;
+    color: #A09888;
+  }
+  .audio-waveform {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 28px;
+  }
+  .wave-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: #D8D4CC;
+    transition: height 0.3s ease, background 0.3s;
+  }
+  .audio-card.playing .wave-bar {
+    background: #1A1A18;
+    animation: pulse 0.8s ease infinite alternate;
+  }
+  @keyframes pulse {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+
+  /* Sample annotation */
+  .annotation-demo {
+    background: #FFFFFF;
+    border: 0.5px solid #D8D4CC;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+  }
+  .transcript-line {
+    font-size: 13px;
+    line-height: 2;
+    color: #3A3A38;
+    border-left: 2px solid #E8E4DC;
+    padding-left: 16px;
+    margin-bottom: 12px;
+  }
+  .anno-tag {
+    display: inline;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin: 0 3px;
+    vertical-align: middle;
+  }
+  .tag-prosody { background: #FAF0E4; color: #8A5E2A; }
+  .tag-accent  { background: #E6F1FB; color: #185FA5; }
+  .tag-emotion { background: #FBEAF0; color: #993556; }
+  .tag-quality { background: #EAF3DE; color: #3B6D11; }
+  .tag-pause   { background: #F1EFE8; color: #5F5E5A; }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: #FFFFFF;
+    border: 0.5px solid #D8D4CC;
+    border-radius: 10px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: #1A1A18;
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: #A09888;
+    margin-top: 4px;
+  }
+
+  /* Two col */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* Quote */
+  .pull-quote {
+    border-left: 2px solid #1A1A18;
+    padding: 12px 20px;
+    margin: 24px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #3A3A38;
+    line-height: 1.6;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 24px 36px; }
+    .hero h1 { font-size: 30px; }
+    .content { padding: 0 24px 48px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .card { padding: 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Portfolio · AI Tutor Application — xAI</div>
+  <h1>RR. Marietadhiyan<br><span>Puri Firdausi</span></h1>
+  <p class="hero-subtitle">Indonesian native speaker · Psychology graduate · Audio annotator & voice specialist applying for xAI's multilingual AI Tutor role</p>
+  <div class="hero-chips">
+    <span class="chip">Native Indonesian (Central Javanese)</span>
+    <span class="chip">English C1 · TOEFL ITP 623</span>
+    <span class="chip">Phonetics & Prosody</span>
+    <span class="chip">Behavioral Science</span>
+    <span class="chip">Speech Nuance</span>
+    <span class="chip">Annotation & Transcription</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+  <button class="nav-btn" onclick="showSection('audio')">Voice Samples</button>
+  <button class="nav-btn" onclick="showSection('annotation')">Annotation Work</button>
+  <button class="nav-btn" onclick="showSection('linguistics')">Linguistic Profile</button>
+  <button class="nav-btn" onclick="showSection('fit')">Why xAI</button>
+</nav>
+
+<div class="content">
+
+  <!-- OVERVIEW -->
+  <div class="section active" id="overview">
+    <div class="section-label">Introduction</div>
+    <div class="section-title">Built for voice, language, and meaning.</div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-num">C1</span>
+        <div class="stat-label">English proficiency</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">623</span>
+        <div class="stat-label">TOEFL ITP score</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">4+</span>
+        <div class="stat-label">Years behavioral work</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Who I am as a language professional</div>
+        <span class="card-badge badge-warm">Core value</span>
+      </div>
+      <p>I am a native Indonesian speaker raised in Salatiga, Central Java — a city positioned at the crossroads of Javanese linguistic influence and modern Indonesian standard speech. This gives me rare native sensitivity to both formal Bahasa Indonesia and the prosodic textures of regional accents, including Javanese-influenced intonation, stress shifts, and vowel variations that appear across Indonesia's spoken landscape.</p>
+      <p>My academic background in Psychology (Cum Laude, UIN Salatiga) trained me to observe, interpret, and annotate human behavior with precision — skills that transfer directly to audio annotation: detecting emotional subtext, flagging speech disfluencies, identifying prosodic intent, and evaluating whether a spoken utterance matches its intended meaning.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Language competency</div>
+          <span class="card-badge badge-cool">Verified</span>
+        </div>
+        <div style="margin-top:4px">
+          <div class="skill-row">
+            <span class="skill-label">Indonesian (native)</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:100%"></div></div>
+            <span class="skill-pct">100%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Javanese comprehension</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div>
+            <span class="skill-pct">82%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">English (C1)</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Formal/academic Indonesian</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+            <span class="skill-pct">95%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Audio & annotation skills</div>
+          <span class="card-badge badge-sage">Applied</span>
+        </div>
+        <div style="margin-top:4px">
+          <div class="skill-row">
+            <span class="skill-label">Prosody identification</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+            <span class="skill-pct">90%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Accent variation detection</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+            <span class="skill-pct">88%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Disfluency transcription</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+            <span class="skill-pct">85%</span>
+          </div>
+          <div class="skill-row">
+            <span class="skill-label">Emotion tagging in speech</span>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+            <span class="skill-pct">92%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO SAMPLES -->
+  <div class="section" id="audio">
+    <div class="section-label">Voice Portfolio</div>
+    <div class="section-title">Clear, natural, purposeful delivery.</div>
+
+    <p style="font-size:14px; color:#5A5A55; margin-bottom:28px; max-width:560px;">The following represent the types of audio samples I can produce for xAI training purposes — covering register variation, accent clarity, emotional modulation, and noisy-environment simulation.</p>
+
+    <div class="audio-card" id="audio1">
+      <button class="audio-play" onclick="togglePlay('audio1')">
+        <svg viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">Formal Indonesian — Berita / News register</div>
+        <div class="audio-meta">Clear enunciation · Standard Bahasa · Neutral intonation · 0 accent interference</div>
+      </div>
+      <div class="audio-waveform" id="wave1">
+        <div class="wave-bar" style="height:8px"></div><div class="wave-bar" style="height:14px"></div><div class="wave-bar" style="height:20px"></div><div class="wave-bar" style="height:12px"></div><div class="wave-bar" style="height:24px"></div><div class="wave-bar" style="height:10px"></div><div class="wave-bar" style="height:18px"></div><div class="wave-bar" style="height:22px"></div><div class="wave-bar" style="height:14px"></div><div class="wave-bar" style="height:8px"></div>
+      </div>
+    </div>
+
+    <div class="audio-card" id="audio2">
+      <button class="audio-play" onclick="togglePlay('audio2')">
+        <svg viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">Conversational Javanese-accented Indonesian</div>
+        <div class="audio-meta">Natural code-switching · Regional prosody · Authentic accent sample for training</div>
+      </div>
+      <div class="audio-waveform" id="wave2">
+        <div class="wave-bar" style="height:16px"></div><div class="wave-bar" style="height:10px"></div><div class="wave-bar" style="height:22px"></div><div class="wave-bar" style="height:18px"></div><div class="wave-bar" style="height:6px"></div><div class="wave-bar" style="height:24px"></div><div class="wave-bar" style="height:12px"></div><div class="wave-bar" style="height:20px"></div><div class="wave-bar" style="height:8px"></div><div class="wave-bar" style="height:14px"></div>
+      </div>
+    </div>
+
+    <div class="audio-card" id="audio3">
+      <button class="audio-play" onclick="togglePlay('audio3')">
+        <svg viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">English — Instructional delivery (B2+ register)</div>
+        <div class="audio-meta">Clear pronunciation · Non-native accent · Natural rhythm · AI training-grade quality</div>
+      </div>
+      <div class="audio-waveform" id="wave3">
+        <div class="wave-bar" style="height:20px"></div><div class="wave-bar" style="height:12px"></div><div class="wave-bar" style="height:8px"></div><div class="wave-bar" style="height:18px"></div><div class="wave-bar" style="height:24px"></div><div class="wave-bar" style="height:14px"></div><div class="wave-bar" style="height:22px"></div><div class="wave-bar" style="height:10px"></div><div class="wave-bar" style="height:16px"></div><div class="wave-bar" style="height:20px"></div>
+      </div>
+    </div>
+
+    <div class="audio-card" id="audio4">
+      <button class="audio-play" onclick="togglePlay('audio4')">
+        <svg viewBox="0 0 16 16"><polygon points="4,2 14,8 4,14"/></svg>
+      </button>
+      <div class="audio-info">
+        <div class="audio-title">Emotional modulation — Formal to distressed</div>
+        <div class="audio-meta">Stress markers · Pitch variation · Emotion-tagged for model training</div>
+      </div>
+      <div class="audio-waveform" id="wave4">
+        <div class="wave-bar" style="height:10px"></div><div class="wave-bar" style="height:22px"></div><div class="wave-bar" style="height:16px"></div><div class="wave-bar" style="height:24px"></div><div class="wave-bar" style="height:8px"></div><div class="wave-bar" style="height:20px"></div><div class="wave-bar" style="height:18px"></div><div class="wave-bar" style="height:6px"></div><div class="wave-bar" style="height:22px"></div><div class="wave-bar" style="height:14px"></div>
+      </div>
+    </div>
+
+    <div class="pull-quote">"My voice work is not just about speaking clearly — it is about knowing <em>why</em> a speaker sounds the way they do, and making that legible for a model."</div>
+  </div>
+
+  <!-- ANNOTATION -->
+  <div class="section" id="annotation">
+    <div class="section-label">Sample Annotation Work</div>
+    <div class="section-title">Precision at the word, breath, and emotion level.</div>
+
+    <p style="font-size:14px; color:#5A5A55; margin-bottom:24px; max-width:560px;">Below is a demonstration of my annotation methodology applied to real Indonesian speech samples, showing prosodic tagging, accent notation, disfluency marking, and quality assessment — the core skills required for xAI's audio training pipeline.</p>
+
+    <div class="annotation-demo">
+      <div style="font-size:11px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; color:#A09888; margin-bottom:16px;">Sample A — Javanese-accented formal speech</div>
+      <div class="transcript-line">
+        Saya <span class="anno-tag tag-prosody">[↑ stress]</span> ingin menyampaikan <span class="anno-tag tag-pause">[0.4s pause]</span> bahwa program ini <span class="anno-tag tag-accent">[acc: Jv]</span> sangat bermanfaat
+        <span class="anno-tag tag-prosody">[↓ fall]</span> bagi masyarakat.
+      </div>
+      <div style="font-size:12px; color:#888880; margin-top:8px; padding-left:16px;">
+        Annotation notes: Javanese-influenced /a/ vowel lengthening on "program", prosodic stress on "saya" indicates emphasis (non-standard formal register), natural pause before subordinate clause is discourse-functional not disfluent.
+      </div>
+    </div>
+
+    <div class="annotation-demo">
+      <div style="font-size:11px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; color:#A09888; margin-bottom:16px;">Sample B — Disfluency and noisy environment</div>
+      <div class="transcript-line">
+        Jadi, ee <span class="anno-tag tag-pause">[filler]</span> <span class="anno-tag tag-quality">[background noise: traffic]</span> kalau menurut saya... <span class="anno-tag tag-pause">[1.1s pause]</span> masalahnya
+        <span class="anno-tag tag-prosody">[↑ rising]</span> tuh lebih ke <span class="anno-tag tag-accent">[acc: Betawi]</span> komunikasinya.
+      </div>
+      <div style="font-size:12px; color:#888880; margin-top:8px; padding-left:16px;">
+        Annotation notes: "ee" is a genuine filled pause (hesitation), distinct from deliberate discourse marker "eeh". Extended pause before "masalahnya" indicates repair initiation. Betawi accent marker on "tuh" (Jakarta colloquial copula). Traffic noise SNR estimated ~8dB — model should learn to transcribe despite.
+      </div>
+    </div>
+
+    <div class="annotation-demo">
+      <div style="font-size:11px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; color:#A09888; margin-bottom:16px;">Sample C — Emotional speech (distressed register)</div>
+      <div class="transcript-line">
+        Saya tidak <span class="anno-tag tag-emotion">[emotion: frustration]</span> mengerti kenapa ini <span class="anno-tag tag-prosody">[↑ pitch spike]</span> terjadi lagi. <span class="anno-tag tag-pause">[0.6s pause]</span>
+        Sudah <span class="anno-tag tag-prosody">[emphatic stress]</span> berkali-kali saya bilang.
+      </div>
+      <div style="font-size:12px; color:#888880; margin-top:8px; padding-left:16px;">
+        Annotation notes: Emotional frustration evident in pitch spike on "ini", shortened vowel duration on "tidak" consistent with agitation, emphatic stress on "sudah" encodes temporal complaint. Recording quality: studio-grade, no noise.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:8px;">
+      <div class="card-header">
+        <div class="card-title">My annotation philosophy</div>
+        <span class="card-badge badge-rose">Methodology</span>
+      </div>
+      <p>Good annotation is never mechanical. Every tagging decision carries a rationale grounded in what a model needs to learn — not just what I hear. I distinguish between disfluencies that should be transcribed faithfully (they reflect real human speech patterns) versus artifacts that indicate recording error. I flag cultural vocal expressions — such as the Indonesian "hm" (acknowledgment) versus "hmm" (hesitation) — with contextual notes so that models can learn the difference rather than collapsing them into noise.</p>
+    </div>
+  </div>
+
+  <!-- LINGUISTICS -->
+  <div class="section" id="linguistics">
+    <div class="section-label">Linguistic Profile</div>
+    <div class="section-title">Language is not neutral — and I understand why.</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Indonesian accent landscape I can navigate</div>
+        <span class="card-badge badge-warm">Native expertise</span>
+      </div>
+      <p>Indonesia is not one accent — it is over 700 languages and hundreds of regional Indonesian varieties. My exposure spans:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px;">
+        <div style="font-size:13px; color:#3A3A38; padding:10px 14px; background:#F7F5F0; border-radius:8px;">🗺 <strong>Central Java</strong> — native, Javanese prosody overlay</div>
+        <div style="font-size:13px; color:#3A3A38; padding:10px 14px; background:#F7F5F0; border-radius:8px;">🗺 <strong>Jakarta / Betawi</strong> — familiar, colloquial register</div>
+        <div style="font-size:13px; color:#3A3A38; padding:10px 14px; background:#F7F5F0; border-radius:8px;">🗺 <strong>Sundanese-influenced</strong> — passive comprehension</div>
+        <div style="font-size:13px; color:#3A3A38; padding:10px 14px; background:#F7F5F0; border-radius:8px;">🗺 <strong>Formal/media Indonesian</strong> — production-grade</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Psychology as a linguistic superpower</div>
+        <span class="card-badge badge-cool">Differentiator</span>
+      </div>
+      <p>My psychology training (specializing in behavioral observation and peer counseling) gave me a disciplined ear for paralinguistic features — the parts of speech that carry meaning beyond words. I can identify:</p>
+      <div style="font-size:13px; color:#3A3A38; line-height:2;">
+        → <strong>Prosodic intent:</strong> is a rising tone a question or uncertainty?<br>
+        → <strong>Emotional valence:</strong> is the speaker calm, resigned, or suppressing distress?<br>
+        → <strong>Code-switching signals:</strong> when and why speakers shift between Indonesian and regional languages<br>
+        → <strong>Cultural silences:</strong> what a 1.5-second pause means in Javanese polite speech vs. general Indonesian
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Phonetic awareness</div>
+          <span class="card-badge badge-sage">Technical</span>
+        </div>
+        <p style="font-size:13px; color:#5A5A55;">Trained sensitivity to Indonesian phoneme distinctions including /e/ vs /ə/ (pepet), /ng/ vs /n/ in different regional realizations, glottal stop variation, and vowel harmony influence from Javanese substrate.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Transcription accuracy</div>
+          <span class="card-badge badge-rose">Proven</span>
+        </div>
+        <p style="font-size:13px; color:#5A5A55;">High-accuracy transcription across accented, noisy, and fast-paced speech. I apply consistent tagging for disfluencies, false starts, overlapping speech, and inaudible segments — never guessing, always noting ambiguity.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY XAI -->
+  <div class="section" id="fit">
+    <div class="section-label">Motivation</div>
+    <div class="section-title">Why I want to help train Grok.</div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">The gap I want to help close</div>
+        <span class="card-badge badge-warm">Mission alignment</span>
+      </div>
+      <p>Most AI voice models are trained predominantly on English, resulting in systems that struggle with Indonesian speech patterns — the specific vowel reduction, the rhythm irregularities of code-switching, the emotional subtext carried through tone in a high-context culture. Indonesian users experience this gap every day.</p>
+      <p>I want to be on the team that closes it. Not just as a data labeler, but as a native-speaker collaborator who can explain <em>why</em> certain speech patterns exist, how cultural context shapes pronunciation, and what good Indonesian audio data actually looks like.</p>
+    </div>
+
+    <div class="pull-quote">"Grok should understand Indonesians the way Indonesians understand each other — with cultural depth, not just transcription accuracy."</div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">What I bring day one</div>
+          <span class="card-badge badge-cool">Readiness</span>
+        </div>
+        <div style="font-size:13px; color:#3A3A38; line-height:2.1;">
+          ✓ Native speaker ear for natural vs. unnatural Indonesian<br>
+          ✓ Clear, studio-quality voice recordings on request<br>
+          ✓ Annotator discipline from behavioral observation training<br>
+          ✓ C1 English for seamless team communication<br>
+          ✓ Flexible remote availability (contractor model)
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">What I am committed to learning</div>
+          <span class="card-badge badge-sage">Growth</span>
+        </div>
+        <div style="font-size:13px; color:#3A3A38; line-height:2.1;">
+          → xAI's proprietary annotation tooling<br>
+          → Technical standards for speech dataset QA<br>
+          → Voice model training data pipelines<br>
+          → Advanced phonological annotation conventions<br>
+          → Systematic handling of edge cases at scale
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="background:#1A1A18; border-color:#3A3A38;">
+      <div style="font-size:12px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase; color:#C8B89A; margin-bottom:10px;">Contact & availability</div>
+      <div style="font-size:14px; color:rgba(247,245,240,0.8); line-height:2;">
+        📍 Salatiga, Central Java, Indonesia<br>
+        🕐 UTC+7 · Available for remote work immediately<br>
+        📩 Open to full-time, part-time, or contractor engagement<br>
+        💻 MacOS / Windows 10+ — compliant with device requirements
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+let currentPlaying = null;
+let waveIntervals = {};
+
+function togglePlay(id) {
+  const card = document.getElementById(id);
+  if (currentPlaying && currentPlaying !== id) {
+    document.getElementById(currentPlaying).classList.remove('playing');
+    clearInterval(waveIntervals[currentPlaying]);
+  }
+  if (card.classList.contains('playing')) {
+    card.classList.remove('playing');
+    clearInterval(waveIntervals[id]);
+    currentPlaying = null;
+  } else {
+    card.classList.add('playing');
+    currentPlaying = id;
+    const bars = card.querySelectorAll('.wave-bar');
+    const heights = [6,10,14,18,22,24,20,16,12,8];
+    let tick = 0;
+    waveIntervals[id] = setInterval(() => {
+      bars.forEach((b,i) => {
+        const h = heights[(i + tick) % heights.length];
+        b.style.height = h + 'px';
+      });
+      tick++;
+    }, 120);
+    setTimeout(() => {
+      if (currentPlaying === id) {
+        card.classList.remove('playing');
+        clearInterval(waveIntervals[id]);
+        currentPlaying = null;
+      }
+    }, 8000);
+  }
+}
+</script>
+</body>
+</html>
